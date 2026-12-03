@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -49,6 +50,7 @@ import kotlin.coroutines.resume
  * Aloud's own voices, the same as on Windows and the iPad: the natural voices (one download
  * shared by all of them) and the Piper voices (one download each).
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun NeuralVoicesSection(settings: Settings) {
   val context = LocalContext.current
