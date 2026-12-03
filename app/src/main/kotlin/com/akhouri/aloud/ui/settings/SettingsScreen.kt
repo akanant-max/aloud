@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -252,6 +254,8 @@ fun SettingsScreen(onBack: () -> Unit) {
 
       // ---- Voice --------------------------------------------------------------------------
       SettingsIsland(title = "Voice", containerColor = colors.surfaceContainerHigh) {
+        NeuralVoicesSection(settings)
+        Spacer(Modifier.height(16.dp))
         if (engines.isEmpty()) {
           Text(
             text = "No speech engine was found. Install Google Text-to-Speech from the Play " +
@@ -260,7 +264,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             modifier = Modifier.padding(horizontal = IslandContentPadding),
           )
         } else {
-          IslandLabel("Speech engine")
+          IslandLabel("The phone's speech engines")
         }
         engines.forEach { engine ->
           val selected = settings.enginePackage == engine.packageName ||

@@ -22,3 +22,4 @@ desktop/controls/obj/
 ios/Frameworks/
 ios/build/
 ios/Aloud.xcodeproj/
+app/libs/

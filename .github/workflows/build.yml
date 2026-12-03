@@ -45,6 +45,13 @@ jobs:
             echo "::warning::SIGNING_KEYSTORE_BASE64 is not set; this build will not install over earlier ones."
           fi
 
+      - name: Fetch the voice engine
+        run: |
+          mkdir -p app/libs
+          curl -fsSL --retry 3 -o app/libs/sherpa-onnx-static-link-onnxruntime-1.13.7.aar \
+            https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.7/sherpa-onnx-static-link-onnxruntime-1.13.7.aar
+          ls -la app/libs
+
       - name: Build debug APK
         id: assemble
         run: |

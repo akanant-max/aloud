@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -44,6 +45,8 @@ data class Settings(
   val autoSleepStartMinute: Int = 22 * 60,
   val autoSleepEndMinute: Int = 6 * 60,
   val sleepMinutes: Int = 30,
+  /** Aloud's own voices taken off the list (their keys). */
+  val hiddenVoices: Set<String> = emptySet(),
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore("settings")
@@ -78,6 +81,7 @@ class SettingsStore(private val context: Context) {
       autoSleepStartMinute = prefs[AUTO_SLEEP_START] ?: 22 * 60,
       autoSleepEndMinute = prefs[AUTO_SLEEP_END] ?: 6 * 60,
       sleepMinutes = prefs[SLEEP_MINUTES] ?: 30,
+      hiddenVoices = prefs[HIDDEN_VOICES] ?: emptySet(),
     )
   }
 
@@ -92,6 +96,8 @@ class SettingsStore(private val context: Context) {
   suspend fun setVoice(voiceName: String?) = edit { prefs ->
     if (voiceName == null) prefs.remove(VOICE) else prefs[VOICE] = voiceName
   }
+
+  suspend fun setHiddenVoices(keys: Set<String>) = edit { it[HIDDEN_VOICES] = keys }
 
   suspend fun setThemeMode(mode: ThemeMode) = edit { it[THEME] = mode.name }
 
@@ -145,5 +151,6 @@ class SettingsStore(private val context: Context) {
     val AUTO_SLEEP_START = intPreferencesKey("auto_sleep_start")
     val AUTO_SLEEP_END = intPreferencesKey("auto_sleep_end")
     val SLEEP_MINUTES = intPreferencesKey("sleep_minutes")
+    val HIDDEN_VOICES = stringSetPreferencesKey("hidden_voices")
   }
 }

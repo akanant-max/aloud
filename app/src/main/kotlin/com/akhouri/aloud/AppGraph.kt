@@ -13,6 +13,7 @@ import androidx.media3.common.C
 import androidx.media3.exoplayer.ExoPlayer
 import com.akhouri.aloud.playback.PlaybackService
 import com.akhouri.aloud.playback.SleepTimer
+import com.akhouri.aloud.tts.NeuralVoices
 import com.akhouri.aloud.tts.Narrator
 import com.akhouri.aloud.tts.TtsEngine
 import com.akhouri.aloud.util.CrashReporter
@@ -83,13 +84,19 @@ class AppGraph(context: Context) {
       .build()
   }
 
+  /** Aloud's own voices: Piper and the natural ones, the same as on Windows and the iPad. */
+  val neuralVoices: NeuralVoices by lazy { NeuralVoices(appContext) }
+
   /** Where the listener has been in each book, for finding the way back after dozing off. */
   val history: ListeningHistory by lazy {
     ListeningHistory(java.io.File(appContext.filesDir, "listening-history.json"), scope)
   }
 
   val narrator: Narrator by lazy {
-    Narrator(appContext, ttsEngine, database, player, scope).also { it.history = history }
+    Narrator(appContext, ttsEngine, database, player, scope).also {
+      it.history = history
+      it.neuralVoices = neuralVoices
+    }
   }
 
   val sleepTimer: SleepTimer by lazy { SleepTimer(narrator, scope) }

@@ -100,6 +100,13 @@ class Narrator(
     mkdirs()
   }
 
+  /** Aloud's own voices and the engine that runs them; set by the app graph. */
+  @Volatile
+  var neuralVoices: NeuralVoices? = null
+  val neural = NeuralEngine()
+
+  private val usingNeural: Boolean get() = enginePackage == NeuralVoices.ENGINE
+
   /** Where the listener has been in each book; set by the app graph. */
   @Volatile
   var history: ListeningHistory? = null
@@ -456,6 +463,19 @@ class Narrator(
 
   /** Starts the speech engine with the chosen voice. Reports and returns false if it cannot. */
   private suspend fun prepareEngine(): Boolean {
+    if (usingNeural) {
+      val voice = neuralVoices?.find(voiceName)
+      if (voice == null) {
+        _state.value = _state.value.copy(
+          isPreparing = false,
+          isPlaying = false,
+          error = "That voice is no longer on this phone. Choose another in Settings, under Voice.",
+        )
+        return false
+      }
+      return true
+    }
+    neural.unload()
     val ready = engine.ensureReady(enginePackage ?: TtsEngine.GOOGLE_TTS)
     if (ready.isFailure) {
       _state.value = _state.value.copy(
@@ -522,7 +542,8 @@ class Narrator(
     var nextParagraph = start.paragraphIndex
     var firstOffset = start.charOffset
     val pending = ArrayDeque<SpeechChunk>()
-    val maxChars = minOf(Chunker.DEFAULT_MAX_CHARS, engine.maxInputLength())
+    val neuralVoice = if (usingNeural) neuralVoices?.find(voiceName) else null
+    val maxChars = if (neuralVoice != null) Chunker.DEFAULT_MAX_CHARS else minOf(Chunker.DEFAULT_MAX_CHARS, engine.maxInputLength())
 
     while (stamp == generation) {
       // Wait while enough is already rendered ahead.
@@ -548,7 +569,11 @@ class Narrator(
       val id = "$stamp:${sequence++}"
       val file = File(audioDir, "$stamp-$sequence.wav")
       val rate = _state.value.speechRate
-      val ok = engine.synthesize(id, chunk.text, file)
+      val ok = if (neuralVoice != null) {
+        neural.synthesize(chunk.text, neuralVoice, rate, file)
+      } else {
+        engine.synthesize(id, chunk.text, file)
+      }
       if (stamp != generation) {
         file.delete()
         return
@@ -557,7 +582,13 @@ class Narrator(
         file.delete()
         consecutiveFailures++
         if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
-          failWith("The speech engine kept failing. Check its voice data is installed, then try again.")
+          failWith(
+            if (neuralVoice != null) {
+              "The voice kept failing" + (neural.lastError?.let { ": $it" } ?: ". Removing it and downloading it again may help.")
+            } else {
+              "The speech engine kept failing. Check its voice data is installed, then try again."
+            },
+          )
           return
         }
         continue

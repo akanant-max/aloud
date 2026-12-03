@@ -15,6 +15,8 @@ android {
     targetSdk = libs.versions.sdk.target.get().toInt()
     versionCode = 1
     versionName = "0.1.0"
+    // Only 64-bit ARM, which every current phone is: the voice engine's native library is large.
+    ndk { abiFilters += listOf("arm64-v8a") }
   }
 
   // Every build has to carry the same signature, or Android refuses to install it over the
@@ -75,6 +77,9 @@ ksp {
 }
 
 dependencies {
+  // sherpa-onnx, which runs the Piper and natural voices. Not on Maven: the build workflow
+  // fetches it from the project's GitHub release into libs/.
+  implementation(files("libs/sherpa-onnx-static-link-onnxruntime-1.13.7.aar"))
   val composeBom = platform(libs.compose.bom)
   implementation(composeBom)
   androidTestImplementation(composeBom)
