@@ -126,9 +126,9 @@ enum Theme {
     return Color(uiColor: .systemGroupedBackground)
   }
 
-  /// Cards and grouped rows: near-black with Pure black on in the dark theme.
+  /// Cards and grouped rows: true black with Pure black on in the dark theme.
   static let card = Color(uiColor: UIColor { traits in
-    if traits.userInterfaceStyle == .dark && Theme.pureBlack { return UIColor(white: 0.07, alpha: 1) }
+    if traits.userInterfaceStyle == .dark && Theme.pureBlack { return .black }
     return .secondarySystemGroupedBackground
   })
 
