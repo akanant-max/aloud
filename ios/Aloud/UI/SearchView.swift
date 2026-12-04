@@ -3,6 +3,8 @@ import SwiftUI
 /// Finds books by title or author, and passages inside every book.
 struct SearchView: View {
   @EnvironmentObject private var library: Library
+  @EnvironmentObject private var settings: Settings
+  @Environment(\.colorScheme) private var systemScheme
   @Binding var path: NavigationPath
 
   @State private var query = ""
@@ -55,6 +57,8 @@ struct SearchView: View {
         Text("Nothing found for “\(trimmed)”.").foregroundStyle(.secondary)
       }
     }
+    .scrollContentBackground(.hidden)
+    .background(Theme.background(settings, systemScheme).ignoresSafeArea())
     .navigationTitle("Search")
     .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Titles, authors and words inside books")
     .onChange(of: query) { _, _ in schedule() }

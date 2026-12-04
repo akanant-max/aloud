@@ -41,7 +41,7 @@ final class Settings: ObservableObject {
   private let store = UserDefaults.standard
 
   @Published var theme: ThemeMode { didSet { store.set(theme.rawValue, forKey: "theme") } }
-  @Published var pureBlack: Bool { didSet { store.set(pureBlack, forKey: "pureBlack") } }
+  @Published var pureBlack: Bool { didSet { store.set(pureBlack, forKey: "pureBlack"); Theme.pureBlack = pureBlack } }
   @Published var accent: AccentChoice { didSet { store.set(accent.rawValue, forKey: "accent") } }
   @Published var layout: LibraryLayout { didSet { store.set(layout.rawValue, forKey: "layout") } }
   @Published var sort: LibrarySort { didSet { store.set(sort.rawValue, forKey: "sort") } }

@@ -82,7 +82,7 @@ struct BookView: View {
           }
           .padding(.horizontal, 14)
           .padding(.vertical, 6)
-          .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+          .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.card))
         }
 
         // Chapters.
@@ -120,7 +120,7 @@ struct BookView: View {
                 Divider().padding(.leading, 48)
               }
             }
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.card))
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
           }
         }
@@ -183,6 +183,6 @@ struct BookView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(14)
-    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.card))
   }
 }

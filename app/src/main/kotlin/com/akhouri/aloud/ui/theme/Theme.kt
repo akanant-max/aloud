@@ -142,12 +142,19 @@ fun AloudTheme(
 }
 
 /**
- * Only the backdrop goes black. Cards, sheets and bars keep their tones so the layout does not
- * dissolve into one flat surface on an OLED screen.
+ * Everything behind the content goes black, and the cards, sheets and bars become near-black
+ * greys, so the whole screen reads as black on an OLED display while the layout keeps its edges.
+ * Coloured containers keep their colour.
  */
 private fun ColorScheme.pureBlack(): ColorScheme = copy(
   background = Color.Black,
   surface = Color.Black,
   surfaceDim = Color.Black,
   surfaceContainerLowest = Color.Black,
+  surfaceContainerLow = Color(0xFF0A0A0A),
+  surfaceContainer = Color(0xFF111111),
+  surfaceContainerHigh = Color(0xFF171717),
+  surfaceContainerHighest = Color(0xFF1E1E1E),
+  surfaceVariant = Color(0xFF1A1A1A),
+  surfaceBright = Color(0xFF242424),
 )

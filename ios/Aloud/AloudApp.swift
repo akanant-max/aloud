@@ -117,11 +117,20 @@ struct RootView: View {
 
 @MainActor
 enum Theme {
+  /// Mirrors the setting, so colours drawn outside SwiftUI's environment can follow it.
+  nonisolated(unsafe) static var pureBlack = UserDefaults.standard.bool(forKey: "pureBlack")
+
   static func background(_ settings: Settings, _ scheme: ColorScheme) -> Color {
     let dark = settings.theme == .dark || (settings.theme == .system && scheme == .dark)
     if dark && settings.pureBlack { return .black }
     return Color(uiColor: .systemGroupedBackground)
   }
+
+  /// Cards and grouped rows: near-black with Pure black on in the dark theme.
+  static let card = Color(uiColor: UIColor { traits in
+    if traits.userInterfaceStyle == .dark && Theme.pureBlack { return UIColor(white: 0.07, alpha: 1) }
+    return .secondarySystemGroupedBackground
+  })
 
   /// A soft colour from the accent, for cards and islands.
   static func tint(_ settings: Settings, opacity: Double = 0.16) -> Color {

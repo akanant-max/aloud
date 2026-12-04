@@ -159,7 +159,7 @@ struct LibraryView: View {
         Spacer()
       }
       .padding(10)
-      .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+      .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.card))
     }
     .buttonStyle(.plain)
     .contextMenu { BookMenu(book: book, path: $path) }
@@ -197,7 +197,7 @@ struct LibraryView: View {
         Image(systemName: "chevron.right").foregroundStyle(.tertiary)
       }
       .padding(10)
-      .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+      .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.card))
     }
     .buttonStyle(.plain)
   }

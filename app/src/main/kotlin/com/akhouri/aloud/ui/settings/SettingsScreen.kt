@@ -66,6 +66,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -182,7 +183,11 @@ fun SettingsScreen(onBack: () -> Unit) {
         AnimatedVisibility(visible = settings.themeMode != ThemeMode.Light) {
           IslandSwitchRow(
             title = "Pure black",
-            summary = "A true black background in the dark theme, kind to OLED screens",
+            summary = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
+              "Black backgrounds, cards and bars in the dark theme, kind to OLED screens"
+            } else {
+              "Takes effect in the dark theme. The app is in light mode now: choose Dark above, or switch your system to dark"
+            },
             checked = settings.pureBlack,
             onCheckedChange = { scope.launch { store.setPureBlack(it) } },
             leading = { LeadIcon(Icons.Default.Contrast, MaterialShapes.Cookie12Sided, colors.primary, colors.onPrimary) },

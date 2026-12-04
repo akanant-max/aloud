@@ -4,6 +4,7 @@ struct SettingsView: View {
   @EnvironmentObject private var settings: Settings
   @EnvironmentObject private var voices: Voices
   @EnvironmentObject private var narrator: Narrator
+  @Environment(\.colorScheme) private var systemScheme
 
   var body: some View {
     let _ = voices.revision
@@ -43,6 +44,7 @@ struct SettingsView: View {
       } footer: {
         Text("Natural voices run on this iPad, with no connection needed once downloaded. Take the ones you don't want off the list; the rest share one download.")
       }
+      .listRowBackground(Theme.card)
 
       Section("Piper voices") {
         ForEach(piper.filter { !hidden.contains($0.key) }) { voice in
@@ -57,6 +59,7 @@ struct SettingsView: View {
           }
         }
       }
+      .listRowBackground(Theme.card)
 
       Section {
         ForEach(system.filter { !hidden.contains($0.key) }) { voice in
@@ -68,6 +71,7 @@ struct SettingsView: View {
       } footer: {
         Text("Better iPad voices are free: Settings › Accessibility › Spoken Content › Voices › English, then download an Enhanced or Premium voice. It appears here afterwards.")
       }
+      .listRowBackground(Theme.card)
 
       if hiddenCount > 0 {
         Section {
@@ -77,10 +81,12 @@ struct SettingsView: View {
             Label("Bring back \(hiddenCount) removed \(hiddenCount == 1 ? "voice" : "voices")", systemImage: "arrow.uturn.backward")
           }
         }
+      .listRowBackground(Theme.card)
       }
 
       if let message = voices.message {
         Section { Text(message).font(.callout) }
+      .listRowBackground(Theme.card)
       }
 
       // MARK: Listening
@@ -92,10 +98,12 @@ struct SettingsView: View {
         Toggle("Start the sentence again after a long pause", isOn: $settings.replayAfterPause)
         Stepper("Reader text size: \(Int(settings.readerTextSize))", value: $settings.readerTextSize, in: 13...34, step: 1)
       }
+      .listRowBackground(Theme.card)
 
       Section("Sleep timer") {
         Toggle("Fade out at the end", isOn: $settings.fadeOutSleep)
       }
+      .listRowBackground(Theme.card)
 
       // MARK: Appearance
       Section("Appearance") {
@@ -113,6 +121,7 @@ struct SettingsView: View {
           Text("List").tag(LibraryLayout.list)
         }
       }
+      .listRowBackground(Theme.card)
 
       Section {
         Text("Open the Files app, go to On My iPad › Aloud › Add books here, and put books in. Aloud adds them the next time it opens, then clears the folder.")
@@ -120,6 +129,7 @@ struct SettingsView: View {
       } header: {
         Text("Adding many books at once")
       }
+      .listRowBackground(Theme.card)
 
       Section("About") {
         LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
@@ -127,7 +137,10 @@ struct SettingsView: View {
         Text("Everything stays on this iPad. Voices: Apple's built-in voices; Piper (rhasspy); Kokoro, run through sherpa-onnx. Design after Voice by Paul Woitaschek.")
           .font(.footnote).foregroundStyle(.secondary)
       }
+      .listRowBackground(Theme.card)
     }
+    .scrollContentBackground(.hidden)
+    .background(Theme.background(settings, systemScheme).ignoresSafeArea())
     .navigationTitle("Settings")
   }
 
